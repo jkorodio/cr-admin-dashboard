@@ -4,8 +4,8 @@ import type React from "react";
 
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Logo } from "../../components/logo";
-import { useAuth } from "../../lib/auth";
+import { Logo } from "@/components/logo";
+import { useAuth } from "@/lib/auth";
 
 export default function LoginPage() {
   const { login } = useAuth();

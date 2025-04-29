@@ -11,7 +11,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-export default function DashboardPage() {
+export default function MainPage() {
   return (
     <div className="p-6 space-y-6">
       {/* Section 1: Stats Cards */}

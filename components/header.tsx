@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Bell, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "../lib/auth";
+import { Logo } from "./logo";
 
 // Define the Event type
 type Event = {
@@ -74,69 +75,62 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
       <div className="flex items-center justify-between h-16 px-4 md:px-6">
-        {/* Mobile menu button */}
-        <button className="p-2 text-gray-500 md:hidden cursor-pointer">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-6 w-6"
-          >
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <line x1="4" x2="20" y1="6" y2="6" />
-            <line x1="4" x2="20" y1="18" y2="18" />
-          </svg>
-        </button>
+        {/* Left side - Logo and Event Selector */}
+        <div className="flex items-center gap-4">
+          {/* Logo */}
+          <div className="hidden md:block">
+            <Logo />
+          </div>
 
-        {/* Event Selector */}
-        <div className="relative" ref={eventDropdownRef}>
-          <button
-            className="flex items-center gap-2 px-3 py-2 text-sm font-medium bg-blue-50 rounded-md hover:bg-blue-100 cursor-pointer"
-            onClick={() => setIsEventDropdownOpen(!isEventDropdownOpen)}
-          >
-            <div className="flex items-center">
-              <div className="w-6 h-6 mr-2 overflow-hidden rounded-sm bg-blue-600 relative">
-                {/* Use a static blue square with text as fallback */}
-                <div className="absolute inset-0 bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
-                  {selectedEvent.name.charAt(0)}
+          {/* Event Selector */}
+          <div className="relative" ref={eventDropdownRef}>
+            <button
+              className="flex items-center gap-2 px-3 py-2 text-sm font-medium bg-blue-50 rounded-md hover:bg-blue-100 cursor-pointer"
+              onClick={() => setIsEventDropdownOpen(!isEventDropdownOpen)}
+            >
+              <div className="flex items-center">
+                <div className="w-6 h-6 mr-2 overflow-hidden rounded-sm bg-blue-600 relative">
+                  {/* Use a static blue square with text as fallback */}
+                  <div className="absolute inset-0 bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
+                    {selectedEvent.name.charAt(0)}
+                  </div>
+                </div>
+                <span>{selectedEvent.name}</span>
+              </div>
+              <ChevronDown className="w-4 h-4" />
+            </button>
+
+            {isEventDropdownOpen && (
+              <div className="absolute left-0 mt-2 w-56 bg-white border border-gray-200 rounded-md shadow-lg z-50">
+                <div className="py-1">
+                  {events.map((event) => (
+                    <button
+                      key={event.id}
+                      className={`flex items-center w-full px-4 py-2 text-sm text-left cursor-pointer ${
+                        event.id === selectedEvent.id
+                          ? "bg-blue-50 text-blue-600"
+                          : "text-gray-700 hover:bg-gray-100"
+                      }`}
+                      onClick={() => handleEventSelect(event)}
+                    >
+                      <div className="w-6 h-6 mr-2 overflow-hidden rounded-sm bg-blue-600 relative">
+                        {/* Use a static blue square with text as fallback */}
+                        <div className="absolute inset-0 bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
+                          {event.name.charAt(0)}
+                        </div>
+                      </div>
+                      {event.name}
+                    </button>
+                  ))}
                 </div>
               </div>
-              <span>{selectedEvent.name}</span>
-            </div>
-            <ChevronDown className="w-4 h-4" />
-          </button>
+            )}
+          </div>
+        </div>
 
-          {isEventDropdownOpen && (
-            <div className="absolute left-0 mt-2 w-56 bg-white border border-gray-200 rounded-md shadow-lg z-50">
-              <div className="py-1">
-                {events.map((event) => (
-                  <button
-                    key={event.id}
-                    className={`flex items-center w-full px-4 py-2 text-sm text-left cursor-pointer ${
-                      event.id === selectedEvent.id
-                        ? "bg-blue-50 text-blue-600"
-                        : "text-gray-700 hover:bg-gray-100"
-                    }`}
-                    onClick={() => handleEventSelect(event)}
-                  >
-                    <div className="w-6 h-6 mr-2 overflow-hidden rounded-sm bg-blue-600 relative">
-                      {/* Use a static blue square with text as fallback */}
-                      <div className="absolute inset-0 bg-blue-600 flex items-center justify-center text-white text-xs font-bold">
-                        {event.name.charAt(0)}
-                      </div>
-                    </div>
-                    {event.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+        {/* Mobile logo (centered) */}
+        <div className="md:hidden flex-1 flex justify-center">
+          <Logo />
         </div>
 
         {/* Right side - notifications and user */}

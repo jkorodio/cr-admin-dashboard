@@ -6,14 +6,16 @@ export function middleware(request: NextRequest) {
   // Sa isang tunay na app, gagamit ka ng cookies o JWT tokens
   // Para sa example na ito, gagamitin natin ang URL pattern
 
-  const isLoginPage = request.nextUrl.pathname === "/login";
   const isDashboardPage = request.nextUrl.pathname.startsWith("/dashboard");
+  const isMapPage = request.nextUrl.pathname === "/map";
+  const isProtectedPage = isDashboardPage || isMapPage;
+  const isLoginPage = request.nextUrl.pathname === "/login";
 
   // Check kung may session cookie
   const isAuthenticated = request.cookies.has("auth_session");
 
-  // Kung nasa dashboard page pero hindi authenticated, redirect sa login
-  if (isDashboardPage && !isAuthenticated) {
+  // Kung nasa protected page pero hindi authenticated, redirect sa login
+  if (isProtectedPage && !isAuthenticated) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
@@ -27,5 +29,8 @@ export function middleware(request: NextRequest) {
 
 // Configure the middleware to run on specific paths
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: [
+    "/(dashboard|map|events|bookings|queue|incidents|drivers|passengers|vehicles|locations|zones|shuttles|users|broadcast|content|reports|settings)/:path*",
+    "/login",
+  ],
 };

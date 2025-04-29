@@ -12,8 +12,8 @@ import {
   CheckCircle,
   Eye,
 } from "lucide-react";
-import GoogleMapComponent from "../../../components/google-map";
-import { VehicleDetailsModal } from "../../../components/vehicle-details-modal";
+import GoogleMapComponent from "@/components/google-map";
+import { VehicleDetailsModal } from "@/components/vehicle-details-modal";
 
 type Vehicle = {
   id: string;
@@ -217,7 +217,7 @@ export default function MapPage() {
             {/* Filter dropdown */}
             <div className="relative">
               <button
-                className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md bg-white"
+                className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md bg-white cursor-pointer"
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
               >
                 <Filter className="h-4 w-4" />
@@ -235,7 +235,7 @@ export default function MapPage() {
                     ).map((status) => (
                       <button
                         key={status}
-                        className={`flex items-center w-full px-4 py-2 text-sm text-left ${
+                        className={`flex items-center w-full px-4 py-2 text-sm text-left cursor-pointer ${
                           filter === status
                             ? "bg-blue-50 text-blue-600"
                             : "text-gray-700 hover:bg-gray-100"
